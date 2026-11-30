@@ -7,11 +7,14 @@ import { JwtPayload } from '../interface/JwtPayload.interface'
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
     constructor(configService: ConfigService) {
+        const secret = configService.get<string>('jwt.secret', { infer: true })
+        if (!secret) {
+            throw new Error('JWT secret is not configured')
+        }
         super({
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
             jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
             ignoreExpiration: false,
-            secretOrKey: configService.get<string>('jwt.secret', { infer: true })
+            secretOrKey: secret
         })
     }
 

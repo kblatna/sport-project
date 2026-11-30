@@ -121,6 +121,12 @@ export class ContactPageContent {
     formSectionTitle: string
 
     @Prop({
+        type: SchemaTypes.String,
+        required: false
+    })
+    formSectionText?: string
+
+    @Prop({
         type: SchemaTypes.Date,
         default: () => new Date()
     })

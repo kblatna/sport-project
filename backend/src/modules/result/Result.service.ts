@@ -1,35 +1,44 @@
-import { Injectable, Logger } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { InjectModel } from '@nestjs/mongoose'
-import { type PaginateModel, type PaginateResult } from 'mongoose'
+import { type PaginateModel, type PaginateOptions, type PaginateResult } from 'mongoose'
 import { Result, ResultDocument } from '../../database/Result.schema'
+import { escapeRegExp } from '../../global/BuildFilterQuery'
 import { ListResultsQueryDto } from './dto/ListResultsQuery.dto'
+
+const SORTABLE_FIELDS = new Set([
+    'rank',
+    'startNumber',
+    'dateOfBirth',
+    'name',
+    'totalTime',
+    'category',
+    'year'
+])
 
 @Injectable()
 export class ResultService {
-    private readonly logger = new Logger(ResultService.name)
-
     constructor(
         @InjectModel(Result.name)
         private readonly ResultModel: PaginateModel<ResultDocument>
     ) {}
 
-    private buildStringFilter(field: string, value: string): Record<string, any> {
-        return { [field]: { $regex: value, $options: 'i' } }
+    private buildStringFilter(field: string, value: string): Record<string, unknown> {
+        return { [field]: { $regex: escapeRegExp(value), $options: 'i' } }
     }
 
-    private buildNumberRegexFilter(field: string, value: string): Record<string, any> {
+    private buildNumberRegexFilter(field: string, value: string): Record<string, unknown> {
         return {
             $expr: {
                 $regexMatch: {
                     input: { $toString: `$${field}` },
-                    regex: value,
+                    regex: escapeRegExp(value),
                     options: 'i'
                 }
             }
         }
     }
 
-    private mergeExprFilters(...exprFilters: Record<string, any>[]): Record<string, any> {
+    private mergeExprFilters(...exprFilters: Record<string, unknown>[]): Record<string, unknown> {
         const validFilters = exprFilters.filter(f => Object.keys(f).length > 0)
         if (validFilters.length === 0) return {}
 
@@ -42,10 +51,18 @@ export class ResultService {
         }
     }
 
+    private sortOptions(query: ListResultsQueryDto): PaginateOptions['sort'] {
+        if (query.sortBy && query.sortOrder && SORTABLE_FIELDS.has(query.sortBy)) {
+            return { [query.sortBy]: query.sortOrder === 'asc' ? 1 : -1 }
+        }
+
+        return { year: -1, rank: 1 }
+    }
+
     async getResults(
         pagingQuery: ListResultsQueryDto
     ): Promise<PaginateResult<ResultDocument>> {
-        const filterQuery: Record<string, any> = {}
+        const filterQuery: Record<string, unknown> = {}
 
         if (pagingQuery.name) {
             Object.assign(filterQuery, this.buildStringFilter('name', pagingQuery.name))
@@ -57,7 +74,7 @@ export class ResultService {
             Object.assign(filterQuery, this.buildStringFilter('category', pagingQuery.category))
         }
 
-        const numberFilters: Record<string, any>[] = []
+        const numberFilters: Record<string, unknown>[] = []
 
         if (pagingQuery.rank) {
             numberFilters.push(this.buildNumberRegexFilter('rank', pagingQuery.rank))
@@ -78,6 +95,7 @@ export class ResultService {
         }
 
         const options = pagingQuery.toPaginateOptions()
+        options.sort = this.sortOptions(pagingQuery)
 
         return await this.ResultModel.paginate(filterQuery, options)
     }

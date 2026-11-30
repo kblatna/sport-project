@@ -2,7 +2,7 @@ export const contactPageData = {
     slug: 'contact-page',
     published: true,
     pageTitle: 'Kontakty',
-    introText: 'Oficiální kontaktní adresa závodu je <a href="mailto:mulda@czex.cz">mulda@czex.cz</a>. Zprávu na ni poslanou si přečtou všichni hlavní organizátoři a budeme rádi, pokud jí využijete, neb kontakt e-mailem preferujeme. Pokud rádi píšete perem na papír, své vzkazy posílejte na adresu našeho spolku.<br><br>Informace můžete příp. získat též na níže uvedeném čísle.<br><br>Případně nás kontaktujte tímto jednoduchým formulářem:',
+    introText: 'Oficiální kontaktní adresa závodu je <a href="mailto:mulda@czex.cz">mulda@czex.cz</a>. Zprávu na ni poslanou si přečtou všichni hlavní organizátoři a budeme rádi, pokud jí využijete, neb kontakt e-mailem preferujeme. Pokud rádi píšete perem na papír, své vzkazy posílejte na adresu našeho spolku.<br><br>Informace můžete příp. získat též na níže uvedeném čísle.',
     addressSectionTitle: 'Sídlo organizace',
     address: {
         organizationName: 'Defekt z.s.',
@@ -15,9 +15,10 @@ export const contactPageData = {
     contactSectionTitle: 'Kontakt',
     contactInfo: {
         email: 'mulda@czex.cz',
-        phone: '+420723018497',
-        facebook: '#',
-        instagram: '#'
+        phone: '+420 723 018 497',
+        facebook: 'https://www.facebook.com/p/Sob%C4%9B%C5%A1ick%C3%A1-Mulda-a-Muldi%C4%8Dka-100057750875910/',
+        instagram: 'https://www.instagram.com/sobesicka_mulda/'
     },
-    formSectionTitle: 'Napište nám'
+    formSectionTitle: 'Napište nám',
+    formSectionText: 'Případně nás kontaktujte tímto jednoduchým formulářem:'
 }
