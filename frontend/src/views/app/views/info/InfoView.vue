@@ -3,12 +3,15 @@
 
     <template v-else-if="currentContent && content.commonSections">
         <SectionWrapper
+            id="info-variant"
             background="white"
-            padding-y="sm"
+            padding-y="md"
+            edges="top"
+            custom-class="scroll-mt-20 pb-8 md:scroll-mt-24"
         >
-            <div class="flex flex-col items-center text-center gap-4 pt-2">
-                <h1 class="text-2xl md:text-3xl font-bold text-ink tracking-tight">
-                    Informace o závodě
+            <div class="flex flex-col items-center text-center gap-4">
+                <h1 class="text-2xl md:text-3xl lg:text-4xl font-bold text-ink tracking-tight">
+                    {{ currentContent.pageTitle }}
                 </h1>
                 <div
                     class="inline-flex p-1 bg-surface-muted border border-surface-line rounded-full gap-1"
@@ -20,7 +23,7 @@
                         role="tab"
                         :aria-selected="variant === 'adults'"
                         class="px-4 py-2 rounded-full text-sm font-semibold transition-colors"
-                        :class="variant === 'adults' ? 'bg-ink text-white' : 'text-ink/60 hover:text-ink'"
+                        :class="variant === 'adults' ? 'bg-ink text-white hover:text-white' : 'text-ink/60 hover:text-ink'"
                     >
                         Mulda
                     </router-link>
@@ -29,7 +32,7 @@
                         role="tab"
                         :aria-selected="variant === 'kids'"
                         class="px-4 py-2 rounded-full text-sm font-semibold transition-colors"
-                        :class="variant === 'kids' ? 'bg-ink text-white' : 'text-ink/60 hover:text-ink'"
+                        :class="variant === 'kids' ? 'bg-ink text-white hover:text-white' : 'text-ink/60 hover:text-ink'"
                     >
                         Muldička
                     </router-link>
@@ -37,15 +40,16 @@
             </div>
         </SectionWrapper>
 
-        <component
-            :is="variant === 'kids' ? KidsInfo : AdultsInfo"
-            :content="currentContent"
-        />
+        <div class="[&>section:nth-child(odd)]:bg-white [&>section:nth-child(even)]:bg-surface-muted">
+            <component
+                :is="variant === 'kids' ? KidsInfo : AdultsInfo"
+                :content="currentContent"
+            />
 
-        <SectionWrapper
-            padding-y="md"
-            background="muted"
-        >
+            <SectionWrapper
+                padding-y="md"
+                background="none"
+            >
             <SectionHeader
                 :title="content.commonSections.washing.title"
                 :show-divider="false"
@@ -71,7 +75,7 @@
 
         <SectionWrapper
             padding-y="md"
-            background="white"
+            background="none"
         >
             <SectionHeader
                 :title="content.commonSections.parking.title"
@@ -85,7 +89,7 @@
 
         <SectionWrapper
             padding-y="md"
-            background="muted"
+            background="none"
         >
             <SectionHeader
                 :title="content.commonSections.bikeService.title"
@@ -103,6 +107,7 @@
                 </template>
             </ContentImageCard>
         </SectionWrapper>
+        </div>
     </template>
 
     <ErrorMessage

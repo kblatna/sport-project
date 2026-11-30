@@ -34,9 +34,13 @@ const router = createRouter({
             return savedPosition
         }
 
-        // If the target route has a hash, scroll to the element
-        if (to.hash) {
-            // Wait for the DOM to be ready and check if element exists
+        // On the info page the hash switches Mulda / Muldička. It does not scroll to a section.
+        const isInfoVariantHash = to.name === 'Info' && (to.hash === '#adults' || to.hash === '#kids')
+        if (from.name === 'Info' && isInfoVariantHash) {
+            return { el: '#info-variant' }
+        }
+
+        if (to.hash && !isInfoVariantHash) {
             return new Promise((resolve) => {
                 setTimeout(() => {
                     const element = document.querySelector(to.hash)
@@ -49,7 +53,6 @@ const router = createRouter({
             })
         }
 
-        // Default: scroll to top
         return { top: 0 }
     }
 })

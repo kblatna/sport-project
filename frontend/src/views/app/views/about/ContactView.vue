@@ -1,63 +1,95 @@
 <template>
     <SectionWrapper
-        class="container"
-        padding-y="md"
+        padding-y="none"
+        custom-class="pt-8 pb-10 md:pt-12 md:pb-20"
     >
         <LoadingSpinner v-if="isLoading" />
 
         <template v-else-if="pageContent">
-            <SectionHeader :title="pageContent.pageTitle" />
-            <SafeHtml
-                :content="pageContent.introText"
-                tag="p"
-                class="mb-10"
-            />
-            <div class="flex flex-col md:flex-row max-w-3xl mx-auto justify-center gap-8 md:gap-32">
-                <div>
-                    <h3 class="text-lg font-semibold mb-3">
-                        {{ pageContent.addressSectionTitle }}
-                    </h3>
-                    <address class="not-italic space-y-1">
-                        <div>{{ pageContent.address.organizationName }}</div>
-                        <div>{{ pageContent.address.street }}</div>
-                        <div>{{ pageContent.address.city }}, {{ pageContent.address.zipCode }}</div>
-                    </address>
+            <SectionHeader :title="pageContent.pageTitle">
+                <SafeHtml
+                    :content="pageContent.introText"
+                    class="mx-auto max-w-2xl text-base leading-relaxed"
+                />
+            </SectionHeader>
 
-                    <a
-                        v-if="pageContent.address.mapLink"
-                        :href="pageContent.address.mapLink"
-                        target="_blank"
-                        rel="noopener"
-                        class="inline-flex items-center mt-4"
-                    >
+            <div class="grid gap-4 md:grid-cols-2 md:gap-6">
+                <div class="flex h-full flex-col rounded-2xl bg-primary-50 p-5 text-center md:p-8">
+                    <h3 class="mb-4 flex items-center justify-center gap-2 text-xl font-semibold text-ink">
                         <iconify-icon
-                            icon="mdi:map-marker"
+                            icon="mdi:office-building-outline"
                             :inline="true"
-                            class="h-4 w-4 mr-2 text-current"
+                            class="text-xl text-primary"
                             aria-hidden="true"
                         />
-                        {{ pageContent.showMap }}
-                    </a>
+                        {{ pageContent.addressSectionTitle }}
+                    </h3>
+                    <div class="flex flex-1 flex-col items-center justify-center">
+                        <address class="not-italic space-y-1 text-ink/80">
+                            <div>{{ pageContent.address.organizationName }}</div>
+                            <div>{{ pageContent.address.street }}</div>
+                            <div>{{ pageContent.address.city }}, {{ pageContent.address.zipCode }}</div>
+                        </address>
+
+                        <a
+                            v-if="pageContent.address.mapLink"
+                            :href="pageContent.address.mapLink"
+                            target="_blank"
+                            rel="noopener"
+                            class="mt-5 inline-flex items-center justify-center gap-2 font-medium"
+                        >
+                            <iconify-icon
+                                icon="mdi:map-marker"
+                                :inline="true"
+                                class="text-lg"
+                                aria-hidden="true"
+                            />
+                            {{ pageContent.showMap }}
+                        </a>
+                    </div>
                 </div>
 
-                <div>
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">
+                <div class="flex h-full flex-col rounded-2xl bg-primary-50 p-5 text-center md:p-8">
+                    <h3 class="mb-4 flex items-center justify-center gap-2 text-xl font-semibold text-ink">
+                        <iconify-icon
+                            icon="mdi:email-outline"
+                            :inline="true"
+                            class="text-xl text-primary"
+                            aria-hidden="true"
+                        />
                         {{ pageContent.contactSectionTitle }}
                     </h3>
-                    <p class="text-gray-700">
+                    <div class="flex flex-1 flex-col items-center justify-center gap-3">
                         <a
                             :href="`mailto:${pageContent.contactInfo.email}`"
-                            class="text-primary-600"
-                        >{{ pageContent.contactInfo.email }}</a>
-                    </p>
-                    <p class="text-gray-700 mt-2">
+                            class="inline-flex items-center gap-2"
+                        >
+                            <iconify-icon
+                                icon="mdi:email-outline"
+                                :inline="true"
+                                class="text-lg text-primary"
+                                aria-hidden="true"
+                            />
+                            {{ pageContent.contactInfo.email }}
+                        </a>
                         <a
                             :href="`tel:${pageContent.contactInfo.phone}`"
-                            class="text-primary-600"
-                        >{{ pageContent.contactInfo.phone }}</a>
-                    </p>
+                            class="flex items-center gap-2"
+                        >
+                            <iconify-icon
+                                icon="mdi:phone-outline"
+                                :inline="true"
+                                class="text-lg text-primary"
+                                aria-hidden="true"
+                            />
+                            {{ pageContent.contactInfo.phone }}
+                        </a>
+                    </div>
 
-                    <div class="mt-4 flex items-center gap-4">
+                    <div
+                        v-if="pageContent.contactInfo.facebook || pageContent.contactInfo.instagram"
+                        class="mt-5 flex items-center justify-center gap-4"
+                    >
                         <a
                             v-if="pageContent.contactInfo.facebook"
                             :href="pageContent.contactInfo.facebook"
@@ -68,7 +100,7 @@
                             <iconify-icon
                                 icon="mdi:facebook"
                                 :inline="true"
-                                class="h-5 w-5 text-current"
+                                class="text-xl"
                                 aria-hidden="true"
                             />
                         </a>
@@ -83,7 +115,7 @@
                             <iconify-icon
                                 icon="mdi:instagram"
                                 :inline="true"
-                                class="h-5 w-5 text-current"
+                                class="text-xl"
                                 aria-hidden="true"
                             />
                         </a>
@@ -99,12 +131,20 @@
     </SectionWrapper>
 
     <SectionWrapper
-        padding-y="md"
+        padding-y="none"
         background="muted"
+        custom-class="py-10 md:py-20"
     >
-        <SectionHeader :title="pageContent?.formSectionTitle || 'Napište nám'" />
+        <SectionHeader :title="pageContent?.formSectionTitle || 'Napište nám'">
+            <SafeHtml
+                v-if="pageContent?.formSectionText"
+                :content="pageContent.formSectionText"
+                tag="p"
+                class="mx-auto max-w-2xl"
+            />
+        </SectionHeader>
 
-        <div class="panel w-full max-w-3xl mx-auto p-5 md:p-8">
+        <div class="panel w-full max-w-3xl mx-auto p-6 md:p-8">
             <ContactForm />
         </div>
     </SectionWrapper>

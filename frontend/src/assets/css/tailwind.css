@@ -28,18 +28,18 @@
     #app {
         @apply min-h-screen flex flex-col;
     }
-}
 
-a {
-    @apply text-primary-600 no-underline transition-colors;
-}
+    a {
+        @apply text-primary-600 no-underline transition-colors;
+    }
 
-a:hover {
-    @apply text-primary-700;
-}
+    a:hover {
+        @apply text-primary-700;
+    }
 
-a:focus-visible {
-    @apply outline-none ring-2 ring-primary-300 ring-offset-2;
+    a:focus-visible {
+        @apply outline-none ring-2 ring-primary-300 ring-offset-2;
+    }
 }
 
 @layer components {

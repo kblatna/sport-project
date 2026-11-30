@@ -22,6 +22,7 @@ export interface ContactPageContent {
     contactSectionTitle: string
     contactInfo: ContactInfo
     formSectionTitle: string
+    formSectionText?: string
     createdAt?: Date
     updatedAt?: Date
 }

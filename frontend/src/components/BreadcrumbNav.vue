@@ -1,12 +1,12 @@
 <template>
     <div
         v-if="items.length > 0"
-        class="container py-3 border-b border-surface-line bg-white"
+        class="bg-white"
     >
         <Breadcrumb
             :home="home"
             :model="items"
-            class="[&_.p-breadcrumb-list]:items-center [&_.pi-home]:text-lg"
+            class="container py-3 [&_.p-breadcrumb-list]:items-center [&_.pi-home]:text-lg"
         >
             <!-- Links rewriting to use router-link -->
             <template #item="{ item, props }">
