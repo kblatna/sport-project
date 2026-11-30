@@ -257,7 +257,7 @@ const isAboutActive = computed(() => {
 })
 
 const isInfoActive = computed(() => {
-    return route.name === 'Info'
+    return route.name === 'Info' || route.name === 'Idea' || route.name === 'InfoSection'
 })
 
 const { items: navItemsRef } = useNavigation()

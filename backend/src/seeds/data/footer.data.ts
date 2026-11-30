@@ -31,6 +31,10 @@ export const footerData = {
                 {
                     label: 'Muldička pro děti',
                     to: '/info#kids'
+                },
+                {
+                    label: 'Idea závodu',
+                    to: '/info/idea'
                 }
             ]
         },

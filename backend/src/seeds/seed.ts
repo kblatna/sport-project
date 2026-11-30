@@ -11,6 +11,7 @@ import { SignupPageContent } from '../database/SignupPageContent.schema'
 import { LinksPageContent } from '../database/LinksPageContent.schema'
 import { OrganizerPageContent } from '../database/OrganizersPageContent.schema'
 import { ResultPageContent } from '../database/ResultPageContent.schema'
+import { IdeaPageContent } from '../database/IdeaPageContent.schema'
 import { Result } from '../database/Result.schema'
 import { User } from '../database/User.schema'
 import { mainPageData } from './data/main-page.data'
@@ -24,6 +25,7 @@ import { organizerPageData } from './data/organizer-page.data'
 import { resultPageData } from './data/result-page.data'
 import { resultsData } from './data/results.data'
 import { adminUsers } from './data/admin.data'
+import { ideaPageData } from './data/idea-page.data'
 
 async function bootstrap(): Promise<void> {
     const app = await NestFactory.createApplicationContext(AppModule)
@@ -37,6 +39,7 @@ async function bootstrap(): Promise<void> {
     const linksPageContentModel = app.get<Model<LinksPageContent>>(getModelToken(LinksPageContent.name))
     const organizerPageContentModel = app.get<Model<OrganizerPageContent>>(getModelToken(OrganizerPageContent.name))
     const resultPageContentModel = app.get<Model<ResultPageContent>>(getModelToken(ResultPageContent.name))
+    const ideaPageContentModel = app.get<Model<IdeaPageContent>>(getModelToken(IdeaPageContent.name))
     const resultModel = app.get<Model<Result>>(getModelToken(Result.name))
     const userModel = app.get<Model<User>>(getModelToken(User.name))
 
@@ -50,6 +53,7 @@ async function bootstrap(): Promise<void> {
         linksPageContentModel.deleteMany({}),
         organizerPageContentModel.deleteMany({}),
         resultPageContentModel.deleteMany({}),
+        ideaPageContentModel.deleteMany({}),
         resultModel.deleteMany({}),
         userModel.deleteMany({})
     ])
@@ -64,6 +68,7 @@ async function bootstrap(): Promise<void> {
     await organizerPageContentModel.create(organizerPageData)
     await resultPageContentModel.create(resultPageData)
     await infoPageContentModel.create(infoPageData)
+    await ideaPageContentModel.create(ideaPageData)
     await resultModel.insertMany(resultsData)
 
     await app.close()

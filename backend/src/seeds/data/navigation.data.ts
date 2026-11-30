@@ -21,6 +21,11 @@ export const navigationData = {
                     label: 'Muldička pro děti',
                     to: '/info#kids',
                     visible: true
+                },
+                {
+                    label: 'Idea závodu',
+                    to: '/info/idea',
+                    visible: true
                 }
             ]
         },

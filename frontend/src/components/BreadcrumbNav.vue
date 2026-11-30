@@ -90,9 +90,11 @@ const items = computed(() => {
         .filter(r => r.meta.breadcrumb && r.name)
         .map(r => ({
             label: r.meta.breadcrumb as string,
-            to: typeof r.name === 'string'
-                ? { name: r.name as string, params: route.params }
-                : r.path
+            to: r.name === 'InfoSection'
+                ? { name: 'Info' }
+                : typeof r.name === 'string'
+                    ? { name: r.name as string, params: route.params }
+                    : r.path
         }))
 
     // Add dynamic breadcrumb for Info page based on hash

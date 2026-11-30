@@ -17,6 +17,7 @@ import { LinksPageContentModule } from './modules/linksPageContent/LinksPageCont
 import { SignupPageContentModule } from './modules/signupPageContent/SignupPageContent.module'
 import { ContactPageContentModule } from './modules/contactPageContent/ContactPageContent.module'
 import { InfoPageContentModule } from './modules/infoPageContent/InfoPageContent.module'
+import { IdeaPageContentModule } from './modules/ideaPageContent/IdeaPageContent.module'
 import { FooterContentModule } from './modules/footerContent/FooterContent.module'
 import { NavigationModule } from './modules/navigation/Navigation.module'
 import { HealthModule } from './health/health.module'
@@ -51,6 +52,7 @@ import { HealthModule } from './health/health.module'
         SignupPageContentModule,
         ContactPageContentModule,
         InfoPageContentModule,
+        IdeaPageContentModule,
         FooterContentModule,
         NavigationModule,
         HealthModule
