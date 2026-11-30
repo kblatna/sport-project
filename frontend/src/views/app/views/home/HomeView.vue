@@ -44,7 +44,7 @@
                 :show-divider="false"
             />
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
                 <article
                     v-for="card in pageContent.raceCards"
                     :key="card.title"
@@ -58,7 +58,7 @@
                         />
                     </div>
 
-                    <div class="p-5 md:p-6 flex flex-col flex-1">
+                    <div class="p-6 flex flex-col flex-1">
                         <h3 class="text-xl md:text-2xl font-bold text-ink mb-1">
                             {{ card.title }}
                         </h3>
@@ -70,7 +70,7 @@
                             tag="p"
                             class="m-0 text-ink/70 text-[15px] leading-relaxed flex-1"
                         />
-                        <div class="flex flex-wrap gap-3 mt-5 pt-1">
+                        <div class="flex flex-wrap gap-3 mt-6">
                             <router-link
                                 v-for="button in card.buttons || []"
                                 :key="button.label"
@@ -99,7 +99,7 @@
                 :overtitle="pageContent.info.overtitle"
             />
 
-            <ul class="max-w-4xl mx-auto grid md:grid-cols-2 gap-y-3 gap-x-8 text-left">
+            <ul class="max-w-4xl mx-auto grid md:grid-cols-2 gap-y-4 gap-x-8 text-left">
                 <li
                     v-for="feature in pageContent.info.features || []"
                     :key="feature"
@@ -147,7 +147,7 @@
                 </template>
             </Galleria>
 
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 <button
                     v-for="(image, index) of pageContent.gallery"
                     :key="index"
@@ -169,7 +169,7 @@
             background="muted"
         >
             <SectionHeader :title="pageContent.schedule.title">
-                <div class="space-y-3 text-[15px] md:text-base text-ink/70">
+                <div class="space-y-4 text-[15px] md:text-base text-ink/70">
                     <SafeHtml
                         v-for="(paragraph, index) in pageContent.schedule.description"
                         :key="index"
@@ -179,7 +179,7 @@
                 </div>
             </SectionHeader>
 
-            <div class="panel p-5 md:p-8 max-w-5xl mx-auto">
+            <div class="panel p-6 md:p-8 max-w-5xl mx-auto">
                 <h3 class="text-lg md:text-xl font-semibold mb-6 text-ink">
                     {{ pageContent.schedule.tableTitle }}
                 </h3>
@@ -187,7 +187,7 @@
                     <ScheduleDataTable :schedule-data="pageContent.schedule.scheduleTable" />
                 </div>
 
-                <div class="pt-8 mt-2 border-t border-surface-line">
+                <div class="mt-8 pt-6 border-t border-surface-line">
                     <h4 class="text-base font-semibold mb-3 text-ink">
                         {{ pageContent.schedule.legendTitle }}
                     </h4>

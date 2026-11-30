@@ -2,7 +2,7 @@
     <div class="w-full">
         <h1
             :class="[
-                'text-3xl md:text-4xl font-semibold mb-5 md:mb-20',
+                'text-3xl md:text-4xl font-semibold mb-8 md:mb-10',
                 center ? 'text-center' : '',
                 className
             ]"

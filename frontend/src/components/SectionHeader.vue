@@ -1,5 +1,5 @@
 <template>
-    <div class="max-w-3xl mx-auto text-center mb-8 md:mb-12">
+    <div class="max-w-3xl mx-auto text-center mb-8 md:mb-10">
         <p
             v-if="overtitle"
             class="text-sm font-medium tracking-wide text-primary-500 mb-2"
@@ -15,7 +15,7 @@
 
         <div
             v-if="showDivider"
-            class="w-12 h-0.5 bg-accent-500 mx-auto mt-5 mb-6"
+            class="w-12 h-0.5 bg-accent-500 mx-auto mt-4 mb-6"
         ></div>
 
         <div

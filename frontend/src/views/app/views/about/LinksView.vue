@@ -1,5 +1,5 @@
 <template>
-    <SectionWrapper class="container">
+    <SectionWrapper>
         <LoadingSpinner v-if="isLoading" />
 
         <template v-else-if="linksContent && linksContent.heroImage">
@@ -12,7 +12,7 @@
 
             <div
                 v-if="linksContent"
-                class="mb-16"
+                class="mb-12"
             >
                 <SectionTitle
                     :icon="'mdi:television-classic'"
@@ -55,7 +55,7 @@
                     :icon="'mdi:link-variant'"
                     :title="linksContent.titles.links"
                 />
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <LinkCard
                         v-for="(link, index) in linksContent.links"
                         :key="index"

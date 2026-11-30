@@ -9,11 +9,11 @@
             class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/45 to-ink/20"
         ></div>
 
-        <div class="relative container w-full pb-10 md:pb-14 lg:pb-16">
+        <div class="relative container w-full pb-12 md:pb-16">
             <div :class="['max-w-2xl text-white', centered ? 'mx-auto text-center' : '']">
                 <h1
                     v-if="title || $slots.title"
-                    class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 md:mb-5"
+                    class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 md:mb-6"
                 >
                     <slot name="title">
                         {{ title }}

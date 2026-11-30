@@ -1,7 +1,7 @@
 <template>
     <footer class="footer">
-        <div class="container py-12 md:py-14">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-10 pb-8 border-b border-white/10">
+        <div class="container py-12 md:py-16">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8 mb-8 pb-8 border-b border-white/10">
                 <div class="flex items-center">
                     <Image
                         src="/logo/mulda_logo.png"

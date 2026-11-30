@@ -45,7 +45,7 @@
             class="cf-turnstile"
         ></div>
 
-        <div class="text-center mt-5">
+        <div class="text-center mt-6">
             <button
                 type="submit"
                 class="btn btn-primary px-5 text-uppercase"

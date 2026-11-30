@@ -7,7 +7,7 @@
 
             <div
                 v-if="pageContent.logos && pageContent.logos.length > 0"
-                class="max-w-xl mx-auto mb-8 grid grid-cols-1 md:grid-cols-2 gap-5 auto-rows-[7rem] place-items-center"
+                class="max-w-xl mx-auto mb-8 grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-[7rem] place-items-center"
             >
                 <img
                     v-for="(logo, index) in pageContent.logos"
@@ -24,7 +24,7 @@
                 class="text-center text-[15px] md:text-base text-ink/70 mb-8 max-w-2xl mx-auto leading-relaxed"
             />
 
-            <div class="panel w-full max-w-3xl mx-auto p-5 md:p-8">
+            <div class="panel w-full max-w-3xl mx-auto p-6 md:p-8">
                 <div class="flex justify-center items-center text-center mb-6 gap-2 text-lg font-semibold text-ink">
                     <span>{{ pageContent.cardTitle }}</span>
                     <iconify-icon

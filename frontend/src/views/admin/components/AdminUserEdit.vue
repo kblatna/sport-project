@@ -20,7 +20,7 @@
 
         <Card class="max-w-2xl mx-auto  shadow-lg">
             <template #content>
-                <h2 class="text-2xl font-bold text-gray-900 mb-5">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">
                     {{ isNewUser ? 'Nový uživatel' : 'Upravit uživatele' }}
                 </h2>
                 <form

@@ -1,17 +1,17 @@
 <template>
-    <SectionWrapper class="container">
+    <SectionWrapper>
         <LoadingSpinner v-if="isLoadingPage" />
 
         <template v-else-if="pageContent">
             <SectionHeader
                 :title="pageContent?.title || 'Výsledky závodu'"
             >
-                <p class="text-ink/70 my-6 md:my-8">
+                <p class="text-ink/70">
                     {{ pageContent?.description || 'V tabulce níže si můžete filtrovat podle zvolených kritérií napříč jednotlivými ročníky závodu.' }}
                 </p>
             </SectionHeader>
 
-            <div class="panel p-5 md:p-8">
+            <div class="panel p-6 md:p-8">
                 <ResultsDataTable
                     :results="result.docs"
                     :total-records="result.totalDocs"

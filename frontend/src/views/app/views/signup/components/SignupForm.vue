@@ -198,11 +198,11 @@
 
             <div
                 ref="turnstileEl"
-                class="cf-turnstile mb-5"
+                class="cf-turnstile mb-6"
             ></div>
         </div>
 
-        <p class="text-xs text-gray-500 mb-5">
+        <p class="text-xs text-gray-500 mb-6">
             Uvedené údaje použije pořadatel Defekt z.s., Bratří Mrštíků 24, 614 00, Brno, IČ: 708342237 pouze pro účely spojené s&nbsp;pořádáním závodů Soběšická Mulda a&nbsp;Muldička a&nbsp;neposkytne je třetím osobám. Odesláním formuláře vyjadřujete svůj souhlas ve smyslu zákona 101/2000 Sb., o&nbsp;ochraně osobních údajů, v&nbsp;platném znění, s&nbsp;výše uvedeným zpracováním osobních údajů.
         </p>
 

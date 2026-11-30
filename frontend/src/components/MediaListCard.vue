@@ -1,5 +1,5 @@
 <template>
-    <div class="panel p-5 md:p-6">
+    <div class="panel p-6">
         <div class="flex items-center gap-3 mb-4">
             <iconify-icon
                 :icon="icon"

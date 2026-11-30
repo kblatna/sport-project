@@ -1,6 +1,6 @@
 <template>
     <PageWrapper>
-        <div class="min-h-[60vh] flex flex-col items-center justify-center px-4 py-16">
+        <div class="min-h-[60vh] flex flex-col items-center justify-center">
             <div class="text-center max-w-2xl">
                 <h1 class="text-8xl md:text-9xl font-bold text-primary-700 mb-4">
                     404

@@ -1,11 +1,11 @@
 <template>
-    <SectionWrapper class="container">
+    <SectionWrapper>
         <LoadingSpinner v-if="isLoading" />
 
         <template v-else-if="pageContent && pageContent.association && pageContent.organizingTeam && pageContent.thanks">
             <SectionHeader :title="pageContent.pageTitle" />
 
-            <div class="flex flex-col md:flex-row md:gap-20 gap-8 mb-12">
+            <div class="flex flex-col md:flex-row gap-8 md:gap-12 mb-12">
                 <div class="flex flex-col flex-1">
                     <h3 class="text-xl font-semibold mb-4 flex items-center gap-2">
                         <iconify-icon
@@ -61,7 +61,7 @@
                         :key="index"
                         :content="paragraph"
                         tag="p"
-                        class="mb-10 text-gray-700 leading-relaxed"
+                        class="mb-6 text-gray-700 leading-relaxed"
                     />
 
                     <ImageFigure
@@ -74,7 +74,7 @@
                 </div>
             </div>
 
-            <div class="mt-10 md:mt-20">
+            <div class="mt-12">
                 <h3 class="text-xl font-semibold mb-4">
                     {{ pageContent.thanks.title }}
                 </h3>

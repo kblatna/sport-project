@@ -1,5 +1,5 @@
 <template>
-    <div class="grid md:grid-cols-2 gap-10 items-center">
+    <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
         <div :class="['prose prose-lg max-w-none', isImageLeft ? 'md:order-2' : 'md:order-1']">
             <slot></slot>
         </div>
